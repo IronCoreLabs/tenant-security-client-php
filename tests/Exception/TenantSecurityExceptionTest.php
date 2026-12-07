@@ -45,7 +45,39 @@ final class TenantSecurityExceptionTest extends TestCase
         $this->assertEquals(self::createExceptionForCode(208)->getCode(), 208);
         $this->assertEquals(self::createExceptionForCode(209)->getCode(), 209);
         $this->assertEquals(self::createExceptionForCode(210)->getCode(), 210);
+        $this->assertEquals(self::createExceptionForCode(211)->getCode(), 211);
+        $this->assertEquals(self::createExceptionForCode(212)->getCode(), 212);
         $this->assertEquals(self::createExceptionForCode(301)->getCode(), 301);
+    }
+
+    public function testUnprocessableRequestIsKmsException(): void
+    {
+        $exception = self::createExceptionForCode(211);
+        $this->assertInstanceOf(KmsException::class, $exception);
+        $this->assertStringStartsWith("UnprocessableRequest: ", $exception->getMessage());
+    }
+
+    public function testRoleAssumptionMisconfiguredIsKmsException(): void
+    {
+        $exception = self::createExceptionForCode(212);
+        $this->assertInstanceOf(KmsException::class, $exception);
+        $this->assertStringStartsWith("KmsRoleAssumptionMisconfigured: ", $exception->getMessage());
+    }
+
+    public function testKeepsTheTspMessage(): void
+    {
+        $message = "The trust policy of 'arn:aws:iam::123456789012:role/tenant' doesn't require the external ID.";
+        $exception = TenantSecurityException::fromDecodedJson(["code" => 212, "message" => $message]);
+        $this->assertInstanceOf(KmsException::class, $exception);
+        $this->assertEquals(212, $exception->getCode());
+        $this->assertEquals($message, $exception->getMessage());
+    }
+
+    public function testKeepsTheTspMessageForUnknownCode(): void
+    {
+        $exception = TenantSecurityException::fromDecodedJson(["code" => 299, "message" => "something new"]);
+        $this->assertEquals(299, $exception->getCode());
+        $this->assertEquals("something new", $exception->getMessage());
     }
 
     public function testForUnknownCode(): void
