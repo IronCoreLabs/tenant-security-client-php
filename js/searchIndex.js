@@ -388,7 +388,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\IronCore\\Exception\\TenantSecurityException\u003A\u003AfromDecodedJson\u0028\u0029",
             "name": "fromDecodedJson",
-            "summary": "Converts\u0020from\u0020a\u0020JSON\u002Ddecoded\u0020TSP\u0020error\u0020response\u0020to\u0020a\u0020TenantSecurityException.",
+            "summary": "Converts\u0020from\u0020a\u0020JSON\u002Ddecoded\u0020TSP\u0020error\u0020response\u0020to\u0020a\u0020TenantSecurityException.\u0020The\u0020exception\u0020carries\u0020the\nTSP\u0027s\u0020message,\u0020or\u0020a\u0020description\u0020of\u0020the\u0020status\u0020code\u0020when\u0020the\u0020response\u0020has\u0020none.",
             "url": "classes/IronCore-Exception-TenantSecurityException.html#method_fromDecodedJson"
         },                {
             "fqsen": "\\IronCore\\Exception\\TenantSecurityException\u003A\u003AfromResponse\u0028\u0029",
