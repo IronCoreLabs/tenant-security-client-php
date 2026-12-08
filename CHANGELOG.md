@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0
+
+- Support TSP error code 212, KMS_ROLE_ASSUMPTION_MISCONFIGURED, which TSP 6.1.0 returns when a tenant's IAM role configuration fails a check before the TSP assumes the role. It's a `KmsException`.
+- Support TSP error code 211, UNPROCESSABLE_REQUEST, which the TSP has been able to return for a while. It's a `KmsException`.
+- Exceptions built from a TSP error response now carry the TSP's message instead of a fixed description of the status code. The fixed description is still used when the response has no message.
+
 ## v0.4.0
 
 - Support TSP error code for KMS_ACCOUNT_ISSUE.
