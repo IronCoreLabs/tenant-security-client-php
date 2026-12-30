@@ -94,7 +94,7 @@ trait Aes
     private static function decryptInternal(Bytes $ciphertext, Bytes $key): Bytes
     {
         // The length of the ciphertext cannot possibly be shorter than IV plus the tag.
-        if ($ciphertext->length() <= AesConstants::IV_LEN + AesConstants::TAG_LEN) {
+        if ($ciphertext->length() < AesConstants::IV_LEN + AesConstants::TAG_LEN) {
             throw new CryptoException('The ciphertext was not well formed.');
         }
 

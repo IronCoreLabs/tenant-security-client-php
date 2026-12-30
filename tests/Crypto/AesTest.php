@@ -46,6 +46,15 @@ final class AesTest extends TestCase
         $this->assertEquals($plaintext, $decryptedResult);
     }
 
+    // GCM doesn't pad, so an empty document is encrypted to just the IV and the tag.
+    public function testEncryptDecryptEmptyDocument(): void
+    {
+        $rng = new TestRng("someseed");
+        $dek = $rng->randomBytes(32);
+        $encryptedDocument = self::encryptDocument(new Bytes(""), "tenantId", $dek, $rng);
+        $this->assertEquals(new Bytes(""), self::decryptDocument($encryptedDocument, $dek));
+    }
+
     public function testSignVerify(): void
     {
         $rng = new TestRng("seed");
